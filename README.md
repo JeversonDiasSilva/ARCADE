@@ -21,7 +21,7 @@ Depois é só reiniciar (`sudo reboot`): o PC liga direto no EmulationStation.
 **Requisitos**
 - MiniOS 4.1.x XFCE instalado em pendrive ou HD (mídia gravável — não funciona rodando da ISO/CD)
 - Internet durante a instalação
-- Espaço livre: ~4,2 GB na mídia do MiniOS (sistema + Switch) e ~2,5 GB para o Wine; mais 2,3 GB se for usar jogos de Android
+- Espaço livre: ~4,2 GB na mídia do MiniOS (sistema + Switch) e ~2,5 GB para o Wine; mais 5 GB livres se for usar jogos de Android
 
 ## ✅ O que vem
 
@@ -33,7 +33,7 @@ Depois é só reiniciar (`sudo reboot`): o PC liga direto no EmulationStation.
 - **EmulationStation do Batocera** com vídeo de abertura neon, temas e menu completo em português
 - **Jogos de Windows direto do menu** — o Wine completo (wine-tkg + wine-proton, DXVK, mono…) já vem instalado
 - **Jogos de Android direto do menu**, com controle: coloque os `.apk` ou `.xapk` em `~/multi-jogos/roms/android`.
-  Na primeira vez que abrir um jogo, o sistema baixa o Android (~1 GB, 2,3 GB no disco)
+  Na primeira vez que abrir um jogo, o sistema baixa o Android (~1 GB; precisa de 5 GB livres e ocupa 2,3 GB)
 - **Xbox e Xbox 360 nativos**, com opções de tela e proporção no menu. O Xbox precisa da BIOS do seu console e de
   jogos em formato XISO; o Xbox 360 não usa BIOS, mas pede uma placa de vídeo com Vulkan 1.3
 - **Hotkeys estilo Batocera** (Hotkey+Start sai do jogo, salvar/carregar estado…) e controles configurados
