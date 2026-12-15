@@ -21,17 +21,21 @@ Depois é só reiniciar (`sudo reboot`): o PC liga direto no EmulationStation.
 **Requisitos**
 - MiniOS 4.1.x XFCE instalado em pendrive ou HD (mídia gravável — não funciona rodando da ISO/CD)
 - Internet durante a instalação
-- Espaço livre: ~4 GB na mídia do MiniOS (sistema + Switch) e ~2,5 GB para o Wine
+- Espaço livre: ~4,2 GB na mídia do MiniOS (sistema + Switch) e ~2,5 GB para o Wine; mais 2,3 GB se for usar jogos de Android
 
 ## ✅ O que vem
 
-- **Mais de 130 sistemas suportados**
-  - **126 via RetroArch 1.22** (133 cores libretro, nos padrões do Batocera v44)
-  - **18 com emuladores stand-alone:** PS2 (PCSX2), PS3 (RPCS3), PS4 (shadPS4), PSP (PPSSPP),
-    Switch e Switch 2, Wii U (Cemu), GameCube / Wii / Triforce (Dolphin), N64 (Mupen64Plus),
-    Nintendo DS (melonDS), 3DS (Azahar), Windows (Wine), MUGEN e IKEMEN
+- **Mais de 140 sistemas suportados**
+  - **126 via RetroArch 1.22** (117 cores libretro, nos padrões do Batocera v44)
+  - **21 com emuladores próprios:** PS2 (PCSX2), PS3 (RPCS3), PS4 (shadPS4), PSP (PPSSPP),
+    Xbox (xemu), Xbox 360 (Xenia), Android (Waydroid), Switch e Switch 2,
+    Wii U (Cemu), GameCube / Wii / Triforce (Dolphin), N64 (Mupen64Plus), Nintendo DS (melonDS), 3DS (Azahar), Windows (Wine), MUGEN e IKEMEN
 - **EmulationStation do Batocera** com vídeo de abertura neon, temas e menu completo em português
 - **Jogos de Windows direto do menu** — o Wine completo (wine-tkg + wine-proton, DXVK, mono…) já vem instalado
+- **Jogos de Android direto do menu**, com controle: coloque os `.apk` ou `.xapk` em `~/multi-jogos/roms/android`.
+  Na primeira vez que abrir um jogo, o sistema baixa o Android (~1 GB, 2,3 GB no disco)
+- **Xbox e Xbox 360 nativos**, com opções de tela e proporção no menu. O Xbox precisa da BIOS do seu console e de
+  jogos em formato XISO; o Xbox 360 não usa BIOS, mas pede uma placa de vídeo com Vulkan 1.3
 - **Hotkeys estilo Batocera** (Hotkey+Start sai do jogo, salvar/carregar estado…) e controles configurados
 - **Boot limpo:** splash, sem texto na tela, menu de boot escondido (Esc mostra, com entrada de recuperação)
 - **Área de trabalho XFCE** ao sair do ES — barra de tarefas discreta, sem notificações, tela sempre ligada
@@ -66,6 +70,17 @@ curl -fsSL bit.ly/MINIOS-ARCADE | bash -s -- --opção
 | `--no-boot` | não mexe no menu de boot |
 | `--remove` | desinstala e restaura o boot original (seus jogos em `~/multi-jogos` ficam) |
 
+## 🕹️ Attract-Mode Plus (opcional)
+
+Outro frontend estilo fliperama, com os mesmos jogos, capas, saves e emuladores do EmulationStation, que continua
+sendo o padrão. **Não vem na instalação:** com o MiniOS Arcade já instalado, rode no terminal (sem sudo):
+
+```sh
+curl -fsSL https://github.com/JeversonDiasSilva/ARCADE/releases/latest/download/install-attract.sh | bash
+```
+
+Abre em **Jogos → Attract-Mode Plus**. Para desinstalar, use o mesmo comando com `bash -s -- --remove` no final.
+
 ## ⚠️ Aviso legal
 
 O MiniOS ARCADE **não vem com jogos, BIOS, firmwares nem keys** e não ensina a baixar jogos piratas.
@@ -77,4 +92,5 @@ Respeite os direitos autorais e apoie os desenvolvedores.
 - **Manual completo** (sistemas, BIOS, formatos, controles, Wine, problemas comuns): [docs/MANUAL.md](docs/MANUAL.md)
 - Para desenvolver: o release tem 2 partes — `sudo tools/build-module.sh` (07, sistema),
   `sudo tools/build-switch-module.sh` (08, Switch) e `tools/make-installer.py --repo JeversonDiasSilva/ARCADE`
-  (gera o `install.sh`). Detalhes no manual.
+  (gera o `install.sh`). O Attract-Mode Plus é um pacote à parte: `tools/build-attract-package.sh --repo
+  JeversonDiasSilva/ARCADE`. Detalhes no manual.
